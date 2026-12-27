@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: tunis-transit
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/tunis_transit}
+    username: ${SPRING_DATASOURCE_USERNAME:transit}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+server:
+  error:
+    include-message: never
+    include-stacktrace: never

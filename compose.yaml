@@ -1,0 +1,28 @@
+name: tunis-transit
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: tunis_transit
+      POSTGRES_USER: transit
+      POSTGRES_PASSWORD: ${TRANSIT_DB_PASSWORD:?Set TRANSIT_DB_PASSWORD}
+    volumes:
+      - tunis-transit-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transit -d tunis_transit"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${TRANSIT_PORT:-8080}:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/tunis_transit
+      SPRING_DATASOURCE_USERNAME: transit
+      SPRING_DATASOURCE_PASSWORD: ${TRANSIT_DB_PASSWORD:?Set TRANSIT_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  tunis-transit-data:

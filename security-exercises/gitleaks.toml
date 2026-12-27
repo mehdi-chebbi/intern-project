@@ -1,0 +1,9 @@
+title = "Tunis Transit synthetic training fixtures"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tunis-training-token"
+description = "Synthetic Tunis Transit training token"
+regex = '''tunis_fixture_[a-f0-9]{24}'''
+keywords = ["tunis_fixture_"]

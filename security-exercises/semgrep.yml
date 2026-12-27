@@ -1,0 +1,6 @@
+rules:
+  - id: tunis-hardcoded-training-password
+    languages: [java]
+    severity: ERROR
+    message: Synthetic hardcoded credential in scanner fixture
+    pattern: static final String TRAINING_PASSWORD = "...";
